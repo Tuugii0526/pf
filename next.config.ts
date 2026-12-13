@@ -1,7 +1,7 @@
+import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+const nextConfig: NextConfig = {
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   images: {
     remotePatterns: [new URL("https://res.cloudinary.com/**")],

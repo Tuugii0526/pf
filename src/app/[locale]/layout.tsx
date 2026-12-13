@@ -1,7 +1,7 @@
 import { LanguageProvider } from "@/components/context/LanguageProvider";
 import { getDictionary } from "@/lib/dictionaries/dictionaries";
-import { PropsWithChildren } from "react";
-import { languageCodes } from "../../lib/types/i18n";
+import { notFound } from "next/navigation";
+import { isLanguageCode } from "@/lib/constant";
 import { Header } from "@/components/shared/Header";
 // import { Footer } from "@/components/shared/Footer";
 import { ThemeProvider } from "@/components/context/ThemeProvider";
@@ -14,10 +14,9 @@ export const metadata = {
 export default async function RootLayout({
   children,
   params,
-}: PropsWithChildren<{
-  params: Promise<{ locale: languageCodes }>;
-}>) {
+}: LayoutProps<"/[locale]">) {
   const { locale } = await params;
+  if (!isLanguageCode(locale)) notFound();
   const dict = await getDictionary(locale);
   return (
     <html suppressHydrationWarning lang={locale}>

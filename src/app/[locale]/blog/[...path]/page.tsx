@@ -2,11 +2,11 @@ import { Blog } from "@/components/blog/Blog";
 import { Categories } from "@/components/blog/Categories";
 import { CategoryLayout } from "@/components/CategoryLayout";
 import { CustomMdx } from "@/components/CustomMdx";
-import { CATEGORIES } from "@/lib/constant";
+import { notFound } from "next/navigation";
+import { CATEGORIES, isLanguageCode } from "@/lib/constant";
 import { dm_serif_display, roboto } from "@/lib/fonts/fonts";
 import { getSimilarBlogs } from "@/lib/get-similar-blogs";
 import { CategoriesT } from "@/lib/types/categories";
-import { languageCodes } from "@/lib/types/i18n";
 import { getBlog, getLangPathParams, getMetadata } from "@/lib/utils";
 export const dynamic = "force-static";
 export const revalidate = 300;
@@ -15,10 +15,9 @@ export const generateStaticParams = async () => {
 };
 export const generateMetadata = async ({
   params,
-}: {
-  params: Promise<{ locale: languageCodes; path: Array<string> }>;
-}) => {
+}: PageProps<"/[locale]/blog/[...path]">) => {
   const { path, locale } = await params;
+  if (!isLanguageCode(locale)) notFound();
   const metadata = getMetadata({
     lang: locale,
     fileName: path.join("/"),
@@ -27,10 +26,9 @@ export const generateMetadata = async ({
 };
 export default async function Page({
   params,
-}: {
-  params: Promise<{ locale: languageCodes; path: Array<string> }>;
-}) {
+}: PageProps<"/[locale]/blog/[...path]">) {
   const { path, locale } = await params;
+  if (!isLanguageCode(locale)) notFound();
   if (path.length == 1) {
     if (Object.values(CATEGORIES).includes(path[0] as CategoriesT)) {
       return (

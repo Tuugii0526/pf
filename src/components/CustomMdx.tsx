@@ -73,6 +73,10 @@ export function CustomMdx(props: any) {
   return (
     <MDXRemote
       {...props}
+      // MDX comes from our own src/content, so allow JS expressions in
+      // component props (e.g. <Explanation explanations={[...]} />).
+      // next-mdx-remote v6 blocks them by default; dangerous globals stay blocked.
+      options={{ blockJS: false, ...(props.options || {}) }}
       components={{ ...components, ...(props.components || {}) }}
     />
   );
