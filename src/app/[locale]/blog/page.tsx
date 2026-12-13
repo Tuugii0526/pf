@@ -1,4 +1,5 @@
-import { languageCodes } from "@/lib/types/i18n";
+import { notFound } from "next/navigation";
+import { isLanguageCode } from "@/lib/constant";
 import { Blog } from "@/components/blog/Blog";
 import { getBlogsByCategory } from "@/lib/utils";
 import { Pagination } from "@/components/Pagination";
@@ -6,12 +7,9 @@ export const dynamic = "force-static";
 export const revalidate = 300;
 export default async function Page({
   params,
-}: {
-  params: Promise<{
-    locale: languageCodes;
-  }>;
-}) {
+}: PageProps<"/[locale]/blog">) {
   const { locale } = await params;
+  if (!isLanguageCode(locale)) notFound();
   const data = getBlogsByCategory({
     lang: locale,
     category: "all",

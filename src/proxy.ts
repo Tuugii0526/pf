@@ -4,7 +4,7 @@ import { languageCodes } from "./lib/types/i18n";
 
 const locales: languageCodes[] = ["en", "mn"];
 const defaultLocale = "mn";
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const pathnameHasLocale = locales.some((locale) =>
     pathname.startsWith(`/${locale}`)
@@ -15,5 +15,7 @@ export function middleware(request: NextRequest) {
   return NextResponse.redirect(request.nextUrl);
 }
 export const config = {
-  matcher: ["/((?!.next|favicon.ico|public).*)"],
+  // Skip Next internals and any path with a file extension
+  // (robots.txt, sitemap.xml, favicon.ico, files in /public).
+  matcher: ["/((?!_next/|.*\\.[^/]+$).*)"],
 };

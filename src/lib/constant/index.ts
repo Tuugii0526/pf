@@ -91,3 +91,5 @@ export const CATEGORIES_INFO: {
     },
   },
 };
+export const isLanguageCode = (value: string): value is languageCodes =>
+  (Languages as string[]).includes(value);
